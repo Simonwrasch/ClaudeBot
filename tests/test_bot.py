@@ -178,6 +178,7 @@ class FakeAPI:
 
 @pytest.fixture
 def env(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)  # test-rapporten niet in het echte rapport
     monkeypatch.setattr(main, "STATE_DIR", tmp_path / "state")
     monkeypatch.setattr(main, "REPORT_DIR", tmp_path / "reports")
     monkeypatch.setattr(main.time, "sleep", lambda s: None)

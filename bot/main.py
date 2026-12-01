@@ -77,7 +77,8 @@ def run(env: str, dry: bool) -> int:
     active_ids = {o["id"] for o in api.active_orders()}
     ins_by_ticker = {i["ticker"]: i for i in instruments}
     fx = data.eurusd(rep.log)
-    rep.log(f"EUR/USD = {fx:.4f}, vrij geld in account: €{cash.get('free', 0):.2f}")
+    rep.add(f"Vrij geld in je Trading 212-account: €{float(cash.get('free') or 0):.2f} · "
+            f"budget van de bot: €{state['cash_eur']:.2f} · EUR/USD {fx:.4f}")
 
     # ---------- 2. Administratie bijwerken ----------
     for t, pb in list(state["pending_buys"].items()):
