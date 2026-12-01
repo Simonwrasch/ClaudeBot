@@ -1,0 +1,62 @@
+name: Wekelijkse bot
+
+on:
+  schedule:
+    # Elke woensdag 14:40 UTC = 15:40 (winter) / 16:40 (zomer) Nederlandse tijd.
+    # Dan zijn zowel de Europese als de Amerikaanse beurs open.
+    - cron: "40 14 * * 3"
+  workflow_dispatch:
+    inputs:
+      env:
+        description: "Welk account?"
+        type: choice
+        options: [demo, live]
+        default: demo
+      dry_run:
+        description: "Proefrun (alleen laten zien, niets kopen/verkopen)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trading-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    # Geplande runs gaan alleen door als de schakelaar BOT_ENABLED op 'true' staat.
+    if: github.event_name == 'workflow_dispatch' || vars.BOT_ENABLED == 'true'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installeren
+        run: pip install -r requirements.txt pytest numpy
+
+      - name: Eerst de tests (bij een fout handelt de bot niet)
+        run: python -m pytest -q
+
+      - name: Bot draaien
+        env:
+          RUN_ENV: ${{ github.event_name == 'schedule' && 'live' || inputs.env }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '--dry-run' || '' }}
+          T212_API_KEY: ${{ (github.event_name == 'schedule' || inputs.env == 'live') && secrets.T212_LIVE_KEY || secrets.T212_DEMO_KEY }}
+          T212_API_SECRET: ${{ (github.event_name == 'schedule' || inputs.env == 'live') && secrets.T212_LIVE_SECRET || secrets.T212_DEMO_SECRET }}
+        run: python -m bot.main --env "$RUN_ENV" $DRY
+
+      - name: Administratie en rapport opslaan
+        if: always()
+        run: |
+          git config user.name "trading-bot"
+          git config user.email "trading-bot@users.noreply.github.com"
+          for p in state reports universe.csv; do [ -e "$p" ] && git add "$p"; done
+          git diff --cached --quiet || git commit -m "Bot-run $(date -u +%F)"
+          git push || true
