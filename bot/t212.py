@@ -64,15 +64,23 @@ class T212:
                 return None  # niet meer actief: uitgevoerd of geannuleerd
             raise
 
-    def market_order(self, ticker: str, quantity: float) -> dict:
-        """Positieve quantity = kopen, negatieve = verkopen."""
-        return self._req("POST", "/equity/orders/market",
-                         json={"ticker": ticker, "quantity": quantity}, retries=1)
+    def stop_loss_sell(self, ticker: str, quantity: float, stop_price: float) -> dict:
+        """Stop-loss: VERKOOP als de koers onder stop_price zakt.
 
-    def stop_order(self, ticker: str, quantity: float, stop_price: float) -> dict:
+        Let op: Trading 212 gebruikt een NEGATIEVE hoeveelheid voor verkopen. Een positieve
+        hoeveelheid zou een koop-stop zijn, die meteen uitvoert als de koers boven de stopprijs staat.
+        """
+        qty = -abs(quantity)
+        if qty >= 0:
+            raise ValueError("stop-loss moet een verkoop zijn")
         return self._req("POST", "/equity/orders/stop", json={
-            "ticker": ticker, "quantity": quantity, "stopPrice": stop_price,
-            "timeValidity": "GOOD_TILL_CANCEL"}, retries=1)
+            "ticker": ticker, "quantity": qty, "stopPrice": stop_price,
+            "timeValidity": "GOOD_TILL_CANCEL"}, retries=0)
+
+    def market_order(self, ticker: str, quantity: float) -> dict:
+        """Positieve quantity = kopen, negatieve = verkopen. Wordt nooit automatisch herhaald."""
+        return self._req("POST", "/equity/orders/market",
+                         json={"ticker": ticker, "quantity": quantity}, retries=0)
 
     def cancel(self, order_id: int) -> None:
         try:

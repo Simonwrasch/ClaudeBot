@@ -162,7 +162,8 @@ class FakeAPI:
             self.port.pop(t, None)
         return {"id": oid, "quantity": q}
 
-    def stop_order(self, t, q, px):
+    def stop_loss_sell(self, t, q, px):
+        q = -abs(q)
         self.orders.append(("stop", t, q, px))
         oid = self._id()
         self.active[oid] = t
@@ -268,3 +269,23 @@ def test_respects_account_cash(env, monkeypatch):
     st = json.loads((env / "state" / "demo.json").read_text())
     spent = sum(p["cost_eur"] for p in st["positions"].values())
     assert spent <= 29.0 + 0.01
+
+
+# ---------- de echte API-client: richting van orders ----------
+def test_client_stop_loss_is_a_sell(monkeypatch):
+    from bot.t212 import T212
+    sent = []
+    api = T212("k", "s", "demo")
+    monkeypatch.setattr(api, "_req", lambda m, p, json=None, retries=0: sent.append((p, json)) or {"id": 1})
+    api.stop_loss_sell("AAPL_US_EQ", 0.5, 90.0)
+    api.stop_loss_sell("AAPL_US_EQ", -0.5, 90.0)
+    assert all(j["quantity"] < 0 for p, j in sent), "stop-loss moet een VERKOOP (negatief) zijn"
+    assert sent[0][0] == "/equity/orders/stop" and sent[0][1]["quantity"] == -0.5
+
+
+def test_full_run_stops_are_sells(env, monkeypatch):
+    api = FakeAPI([])
+    monkeypatch.setattr(main, "T212", lambda *a: api)
+    main.run("demo", dry=False)
+    stops = [o for o in api.orders if o[0] == "stop"]
+    assert stops and all(o[2] < 0 for o in stops)

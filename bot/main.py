@@ -104,6 +104,9 @@ def run(env: str, dry: bool) -> int:
             history("stop_triggered", t, proceeds_eur=round(proceeds, 2))
             rep.add(f"- 🔻 {t} is verkocht door de stop-loss (ca. €{proceeds:.2f} terug).")
             continue
+        if p["quantity"] > pos["qty"] * 1.02 + 1e-9:
+            rep.add(f"- ⚠️ {t}: je hebt meer stuks ({p['quantity']}) dan de bot kocht ({pos['qty']}). "
+                    f"Controleer je account; de bot rekent nu met het echte aantal.")
         pos["qty"] = p["quantity"]
         pos["buy_price"] = p["averagePrice"]
         if pos.get("stop_order_id") not in active_ids:
@@ -240,7 +243,7 @@ def run(env: str, dry: bool) -> int:
             continue
         stop_px = round(pos["buy_price"] * (1 + C.STOP_LOSS_PCT), 2)
         try:
-            o = api.stop_order(t, pos["qty"], stop_px)
+            o = api.stop_loss_sell(t, pos["qty"], stop_px)
             orders_left -= 1
             pos["stop_order_id"] = o["id"]
             rep.add(f"- Stop-order {t} op {stop_px} {pos['currency']}")
