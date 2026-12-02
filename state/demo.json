@@ -72,7 +72,7 @@
       "ticker": "TRUP_US_EQ"
     }
   ],
-  "last_run": "2026-12-02T15:15:26.714523+00:00",
+  "last_run": "2026-12-02T15:20:50.906434+00:00",
   "pending_buys": {},
   "positions": {
     "BOX_US_EQ": {
@@ -82,7 +82,7 @@
       "currency": "USD",
       "order_id": 58950076979,
       "qty": 0.55,
-      "stop_order_id": null,
+      "stop_order_id": 58950077451,
       "ticker": "BOX_US_EQ",
       "yahoo": "BOX"
     },
@@ -93,7 +93,7 @@
       "currency": "USD",
       "order_id": 58950076925,
       "qty": 0.36,
-      "stop_order_id": null,
+      "stop_order_id": 58950077459,
       "ticker": "CBRL_US_EQ",
       "yahoo": "CBRL"
     },
@@ -104,7 +104,7 @@
       "currency": "USD",
       "order_id": 58950076942,
       "qty": 2.35,
-      "stop_order_id": null,
+      "stop_order_id": 58950077496,
       "ticker": "CERT_US_EQ",
       "yahoo": "CERT"
     },
@@ -170,7 +170,7 @@
       "currency": "USD",
       "order_id": 58950076995,
       "qty": 0.71,
-      "stop_order_id": null,
+      "stop_order_id": 58950077498,
       "ticker": "TRUP_US_EQ",
       "yahoo": "TRUP"
     },
@@ -181,7 +181,7 @@
       "currency": "USD",
       "order_id": 58950076960,
       "qty": 0.44,
-      "stop_order_id": null,
+      "stop_order_id": 58950077505,
       "ticker": "VCEL_US_EQ",
       "yahoo": "VCEL"
     }
