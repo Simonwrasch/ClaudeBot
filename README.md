@@ -8,7 +8,7 @@ Elke **woensdag rond 15:40 (winter) / 16:40 (zomer)** scant deze bot ruim 1.600 
 
 ## De regels
 
-**Kopen** (tot maximaal 10 aandelen, budget gelijk verdeeld):
+**Kopen** (tot maximaal 5 aandelen, budget gelijk verdeeld):
 - koers boven het 50- én 200-daags gemiddelde (trend omhoog)
 - gestegen in de afgelopen 3 maanden
 - beweeglijkheid onder 60% per jaar (niet te riskant)

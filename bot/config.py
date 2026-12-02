@@ -2,7 +2,7 @@
 
 # --- Budget en portefeuille ---
 BUDGET_EUR = 250.0          # Startbudget waarmee de bot mag werken
-MAX_POSITIONS = 10          # Maximaal aantal aandelen tegelijk
+MAX_POSITIONS = 5           # Maximaal aantal aandelen tegelijk
 MIN_ORDER_EUR = 5.0         # Kleinere aankopen dan dit doet de bot niet
 CASH_BUFFER_EUR = 1.0       # Houdt altijd dit bedrag vrij in je account (voor kosten/afronding)
 

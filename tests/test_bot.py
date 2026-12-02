@@ -231,8 +231,8 @@ def test_full_run(env, monkeypatch):
     assert "OLD_US_EQ" not in st["positions"]
     # Aandeel van de gebruiker zelf nooit aangeraakt
     assert not any(o[1] == "USR_US_EQ" for o in api.orders if o[0] != "cancel")
-    # Max 10 posities, AAA (sterkste) gekocht, allemaal met stop-order
-    assert len(st["positions"]) == 10
+    # Max posities, AAA (sterkste) gekocht, allemaal met stop-order
+    assert len(st["positions"]) == C.MAX_POSITIONS
     assert "AAA_US_EQ" in st["positions"]
     assert all(p["stop_order_id"] for p in st["positions"].values())
     stops = [o for o in api.orders if o[0] == "stop"]
