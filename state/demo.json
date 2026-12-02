@@ -1,5 +1,5 @@
 {
-  "cash_eur": 1.314894131994393,
+  "cash_eur": 0.5965907562131676,
   "history": [
     {
       "action": "buy",
@@ -70,118 +70,158 @@
       "date": "2026-12-02",
       "score": 0.5507,
       "ticker": "TRUP_US_EQ"
+    },
+    {
+      "action": "stop_triggered",
+      "date": "2026-12-02",
+      "proceeds_eur": 22.21,
+      "ticker": "BOX_US_EQ"
+    },
+    {
+      "action": "stop_triggered",
+      "date": "2026-12-02",
+      "proceeds_eur": 22.12,
+      "ticker": "CBRL_US_EQ"
+    },
+    {
+      "action": "stop_triggered",
+      "date": "2026-12-02",
+      "proceeds_eur": 22.47,
+      "ticker": "CERT_US_EQ"
+    },
+    {
+      "action": "stop_triggered",
+      "date": "2026-12-02",
+      "proceeds_eur": 22.58,
+      "ticker": "COTY_US_EQ"
+    },
+    {
+      "action": "stop_triggered",
+      "date": "2026-12-02",
+      "proceeds_eur": 22.57,
+      "ticker": "CRL_US_EQ"
+    },
+    {
+      "action": "stop_triggered",
+      "date": "2026-12-02",
+      "proceeds_eur": 22.62,
+      "ticker": "EPAM_US_EQ"
+    },
+    {
+      "action": "stop_triggered",
+      "date": "2026-12-02",
+      "proceeds_eur": 22.54,
+      "ticker": "RCII_US_EQ"
+    },
+    {
+      "action": "stop_triggered",
+      "date": "2026-12-02",
+      "proceeds_eur": 22.52,
+      "ticker": "SN_US_EQ"
+    },
+    {
+      "action": "stop_triggered",
+      "date": "2026-12-02",
+      "proceeds_eur": 22.36,
+      "ticker": "TRUP_US_EQ"
+    },
+    {
+      "action": "stop_triggered",
+      "date": "2026-12-02",
+      "proceeds_eur": 22.44,
+      "ticker": "VCEL_US_EQ"
+    },
+    {
+      "action": "buy",
+      "cost_eur": 45.12,
+      "date": "2026-12-02",
+      "score": 0.923,
+      "ticker": "COTY_US_EQ"
+    },
+    {
+      "action": "buy",
+      "cost_eur": 45.09,
+      "date": "2026-12-02",
+      "score": 0.8339,
+      "ticker": "CBRL_US_EQ"
+    },
+    {
+      "action": "buy",
+      "cost_eur": 45.12,
+      "date": "2026-12-02",
+      "score": 0.773,
+      "ticker": "SN_US_EQ"
+    },
+    {
+      "action": "buy",
+      "cost_eur": 45.03,
+      "date": "2026-12-02",
+      "score": 0.7693,
+      "ticker": "CERT_US_EQ"
+    },
+    {
+      "action": "buy",
+      "cost_eur": 44.78,
+      "date": "2026-12-02",
+      "score": 0.6569,
+      "ticker": "VCEL_US_EQ"
     }
   ],
-  "last_run": "2026-12-02T15:20:50.906434+00:00",
+  "last_run": "2026-12-02T20:33:31.246382+00:00",
   "pending_buys": {},
   "positions": {
-    "BOX_US_EQ": {
-      "bought": "2026-12-02",
-      "buy_price": 48.63636364,
-      "cost_eur": 24.6,
-      "currency": "USD",
-      "order_id": 58950076979,
-      "qty": 0.55,
-      "stop_order_id": 58950077451,
-      "ticker": "BOX_US_EQ",
-      "yahoo": "BOX"
-    },
     "CBRL_US_EQ": {
       "bought": "2026-12-02",
-      "buy_price": 74.02777778,
-      "cost_eur": 24.69,
+      "buy_price": 75.35384615,
+      "cost_eur": 45.09,
       "currency": "USD",
-      "order_id": 58950076925,
-      "qty": 0.36,
-      "stop_order_id": 58950077459,
+      "order_id": 58950096572,
+      "qty": 0.65,
+      "stop_order_id": 58950096619,
       "ticker": "CBRL_US_EQ",
       "yahoo": "CBRL"
     },
     "CERT_US_EQ": {
       "bought": "2026-12-02",
-      "buy_price": 11.51914894,
-      "cost_eur": 24.93,
+      "buy_price": 11.79903148,
+      "cost_eur": 45.03,
       "currency": "USD",
-      "order_id": 58950076942,
-      "qty": 2.35,
-      "stop_order_id": 58950077496,
+      "order_id": 58950096582,
+      "qty": 4.13,
+      "stop_order_id": 58950096623,
       "ticker": "CERT_US_EQ",
       "yahoo": "CERT"
     },
     "COTY_US_EQ": {
       "bought": "2026-12-02",
-      "buy_price": 4.51077944,
-      "cost_eur": 24.99,
+      "buy_price": 4.41967509,
+      "cost_eur": 45.12,
       "currency": "USD",
-      "order_id": 58950076918,
-      "qty": 6.03,
-      "stop_order_id": 58950077022,
+      "order_id": 58950096563,
+      "qty": 11.08,
+      "stop_order_id": 58950096614,
       "ticker": "COTY_US_EQ",
       "yahoo": "COTY"
     },
-    "CRL_US_EQ": {
-      "bought": "2026-12-02",
-      "buy_price": 365.45698925,
-      "cost_eur": 24.98,
-      "currency": "USD",
-      "order_id": 58950076951,
-      "qty": 0.0744,
-      "stop_order_id": 58950077030,
-      "ticker": "CRL_US_EQ",
-      "yahoo": "CRL"
-    },
-    "EPAM_US_EQ": {
-      "bought": "2026-12-02",
-      "buy_price": 166.97303922,
-      "cost_eur": 25.0,
-      "currency": "USD",
-      "order_id": 58950076987,
-      "qty": 0.1632,
-      "stop_order_id": 58950077040,
-      "ticker": "EPAM_US_EQ",
-      "yahoo": "EPAM"
-    },
-    "RCII_US_EQ": {
-      "bought": "2026-12-02",
-      "buy_price": 28.88297872,
-      "cost_eur": 24.93,
-      "currency": "USD",
-      "order_id": 58950076974,
-      "qty": 0.94,
-      "stop_order_id": 58950077036,
-      "ticker": "RCII_US_EQ",
-      "yahoo": "UPBD"
-    },
     "SN_US_EQ": {
       "bought": "2026-12-02",
-      "buy_price": 248.21591949,
-      "cost_eur": 24.99,
+      "buy_price": 254.38961039,
+      "cost_eur": 45.12,
       "currency": "USD",
-      "order_id": 58950076937,
-      "qty": 0.1093,
-      "stop_order_id": 58950077024,
+      "order_id": 58950096577,
+      "qty": 0.1925,
+      "stop_order_id": 58950096621,
       "ticker": "SN_US_EQ",
       "yahoo": "SN"
     },
-    "TRUP_US_EQ": {
-      "bought": "2026-12-02",
-      "buy_price": 37.92957746,
-      "cost_eur": 24.73,
-      "currency": "USD",
-      "order_id": 58950076995,
-      "qty": 0.71,
-      "stop_order_id": 58950077498,
-      "ticker": "TRUP_US_EQ",
-      "yahoo": "TRUP"
-    },
     "VCEL_US_EQ": {
       "bought": "2026-12-02",
-      "buy_price": 61.43181818,
-      "cost_eur": 24.84,
+      "buy_price": 62.29487179,
+      "cost_eur": 44.78,
       "currency": "USD",
-      "order_id": 58950076960,
-      "qty": 0.44,
-      "stop_order_id": 58950077505,
+      "order_id": 58950096594,
+      "qty": 0.78,
+      "stop_order_id": 58950096627,
       "ticker": "VCEL_US_EQ",
       "yahoo": "VCEL"
     }
