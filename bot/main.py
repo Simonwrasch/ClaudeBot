@@ -18,6 +18,8 @@ from pathlib import Path
 from . import config as C
 from . import data
 from .strategy import compute_metrics, days_between, floor_qty, plan_buys, rank, sell_reason
+import requests
+
 from .t212 import T212, T212Error
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -163,6 +165,10 @@ def run(env: str, dry: bool) -> int:
             except T212Error as e:
                 rep.add(f"- ❌ Verkoop {t} mislukt: {e}")
                 continue
+            except requests.RequestException as e:
+                rep.add(f"- ❌ Verbindingsfout bij verkoop {t} ({e}); bot stopt met handelen. Controleer je account.")
+                orders_left = 0
+                continue
         state["cash_eur"] += proceeds
         del state["positions"][t]
         history("sell", t, reason=reason, pnl=round(pnl, 4), proceeds_eur=round(proceeds, 2))
@@ -204,6 +210,10 @@ def run(env: str, dry: bool) -> int:
             try:
                 order = api.market_order(t, q)
                 orders_left -= 1
+                break
+            except requests.RequestException as e:
+                rep.add(f"- ❌ Verbindingsfout bij kopen {t} ({e}); bot stopt met handelen. Controleer je account.")
+                orders_left = 0
                 break
             except T212Error as e:
                 if e.status != 400:
@@ -247,9 +257,9 @@ def run(env: str, dry: bool) -> int:
             orders_left -= 1
             pos["stop_order_id"] = o["id"]
             rep.add(f"- Stop-order {t} op {stop_px} {pos['currency']}")
-        except T212Error as e:
-            rep.add(f"- ⚠️ Stop-order {t} niet gelukt ({e.status}); de bot checkt de -10% dan alleen op woensdag.")
-        time.sleep(1)
+        except (T212Error, requests.RequestException) as e:
+            rep.add(f"- ⚠️ Stop-order {t} niet gelukt ({getattr(e, 'status', e)}); volgende run probeert de bot het opnieuw.")
+        time.sleep(3)
 
     # ---------- 7. Overzicht ----------
     rep.add("")

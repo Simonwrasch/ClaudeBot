@@ -75,12 +75,16 @@ class T212:
             raise ValueError("stop-loss moet een verkoop zijn")
         return self._req("POST", "/equity/orders/stop", json={
             "ticker": ticker, "quantity": qty, "stopPrice": stop_price,
-            "timeValidity": "GOOD_TILL_CANCEL"}, retries=0)
+            "timeValidity": "GOOD_TILL_CANCEL"}, retries=6)
 
     def market_order(self, ticker: str, quantity: float) -> dict:
-        """Positieve quantity = kopen, negatieve = verkopen. Wordt nooit automatisch herhaald."""
+        """Positieve quantity = kopen, negatieve = verkopen.
+
+        Alleen bij een 429 (rate limit: order NIET aangenomen) wordt opnieuw geprobeerd.
+        Bij andere fouten of time-outs nooit, om dubbele orders te voorkomen.
+        """
         return self._req("POST", "/equity/orders/market",
-                         json={"ticker": ticker, "quantity": quantity}, retries=0)
+                         json={"ticker": ticker, "quantity": quantity}, retries=6)
 
     def cancel(self, order_id: int) -> None:
         try:
